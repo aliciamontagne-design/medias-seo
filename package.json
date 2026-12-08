@@ -1,0 +1,19 @@
+{
+  "name": "studio-seo-images",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Analyse IA, optimisation SEO et compression d'images pour le web",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node --test tests/backend.test.js",
+    "test:e2e": "node tests/e2e.cjs"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1"
+  }
+}

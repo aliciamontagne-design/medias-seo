@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio SEO Images</title>
+  <meta name="description" content="Analysez vos images avec l'IA, générez descriptions, textes alternatifs et noms de fichiers SEO, puis compressez et convertissez-les.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23205c4a'/%3E%3Cpath d='M9 21l5-6 4 4 3-3 3 5z' fill='%23fff'/%3E%3Ccircle cx='21' cy='11' r='2.4' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>Studio SEO Images</h1>
+          <p>Analysez, nommez et allégez vos images pour le web.</p>
+        </div>
+      </div>
+      <p class="privacy">Vos images ne sont pas conservées : elles sont traitées dans votre navigateur et une version réduite est envoyée à l'IA uniquement pour l'analyse.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="banner" class="banner" role="status" hidden></div>
+
+    <section class="panel" aria-labelledby="h-context">
+      <div class="panel-head">
+        <span class="step">1</span>
+        <div>
+          <h2 id="h-context">Contexte du site et de l'activité</h2>
+          <p class="hint">Plus vous êtes précis, plus les textes générés collent à votre métier. Cette information est envoyée à l'IA avec chaque image.</p>
+        </div>
+      </div>
+      <label class="sr-only" for="context">Contexte du site et de l'activité</label>
+      <textarea id="context" rows="4" maxlength="2000" placeholder="Ex. : Cabinet d'orthodontie situé en Guadeloupe, spécialisé dans l'accompagnement des enfants, adolescents et adultes. Activités : orthodontie, appareils dentaires, aligneurs transparents…"></textarea>
+      <div class="field-foot"><span id="context-count">0 / 2000</span></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-import">
+      <div class="panel-head">
+        <span class="step">2</span>
+        <div>
+          <h2 id="h-import">Vos images</h2>
+          <p class="hint">JPEG, PNG, WebP, GIF ou AVIF · 40 images maximum · 40 Mo par image.</p>
+        </div>
+      </div>
+      <div id="drop" class="drop" tabindex="0" role="button" aria-label="Ajouter des images : glisser-déposer ou cliquer pour parcourir">
+        <svg class="drop-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 32V10m0 0l-8 8m8-8l8 8M8 30v6a4 4 0 004 4h24a4 4 0 004-4v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="drop-title">Glissez vos images ici</p>
+        <p class="hint">ou</p>
+        <button type="button" id="pick" class="btn btn-primary">Choisir des fichiers</button>
+        <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-settings">
+      <div class="panel-head">
+        <span class="step">3</span>
+        <div>
+          <h2 id="h-settings">Réglages d'optimisation</h2>
+          <p class="hint">Appliqués à toutes les images. L'aperçu et les poids se mettent à jour immédiatement.</p>
+        </div>
+      </div>
+      <div class="settings">
+        <fieldset class="seg-field">
+          <legend>Format de sortie</legend>
+          <div class="seg" id="format">
+            <label><input type="radio" name="format" value="webp" checked><span>WebP</span></label>
+            <label><input type="radio" name="format" value="jpeg"><span>JPEG</span></label>
+            <label><input type="radio" name="format" value="png"><span>PNG</span></label>
+          </div>
+          <p class="hint small" id="format-hint">WebP : le meilleur compromis poids / qualité pour le web.</p>
+        </fieldset>
+
+        <div class="field">
+          <label for="quality">Qualité <output id="quality-out">80</output> %</label>
+          <input id="quality" type="range" min="30" max="100" step="1" value="80">
+          <p class="hint small" id="quality-hint">80 % est un bon réglage : invisible à l'œil, bien plus léger.</p>
+        </div>
+
+        <div class="field">
+          <label for="size">Dimensions</label>
+          <select id="size">
+            <option value="original">Conserver les dimensions</option>
+            <option value="2560">Largeur max. 2560 px</option>
+            <option value="1920" selected>Largeur max. 1920 px</option>
+            <option value="1600">Largeur max. 1600 px</option>
+            <option value="1200">Largeur max. 1200 px</option>
+            <option value="800">Largeur max. 800 px</option>
+            <option value="custom">Largeur personnalisée…</option>
+          </select>
+          <div id="custom-wrap" class="custom-wrap" hidden>
+            <label class="sr-only" for="custom-width">Largeur maximale en pixels</label>
+            <input id="custom-width" type="number" inputmode="numeric" min="16" max="10000" placeholder="1400"> <span>px</span>
+          </div>
+          <p class="hint small">Les proportions sont conservées. Une image n'est jamais agrandie.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="actions" aria-label="Actions">
+      <div class="actions-main">
+        <button type="button" id="analyze" class="btn btn-primary btn-lg" disabled>Analyser avec l'IA</button>
+        <button type="button" id="zip" class="btn btn-lg" disabled>Tout télécharger (ZIP)</button>
+        <button type="button" id="clear" class="btn btn-ghost" disabled>Tout effacer</button>
+      </div>
+      <div id="progress" class="progress" hidden>
+        <div class="bar"><span id="bar"></span></div>
+        <p id="progress-text" aria-live="polite"></p>
+      </div>
+      <p id="summary" class="summary" aria-live="polite"></p>
+    </section>
+
+    <section id="results" aria-label="Résultats">
+      <div id="list" class="list"></div>
+      <p id="empty" class="empty">Aucune image pour le moment. Ajoutez-en pour commencer.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Les textes générés par l'IA doivent être relus avant publication. Le ZIP contient les images renommées et un fichier <code>seo-images.csv</code> avec tous les textes.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <template id="card-tpl">
+    <article class="card">
+      <div class="card-media">
+        <div class="img-box"><img alt="" decoding="async"></div>
+        <div class="view-toggle" role="group" aria-label="Aperçu">
+          <button type="button" data-view="out" aria-pressed="true">Optimisée</button>
+          <button type="button" data-view="orig" aria-pressed="false">Originale</button>
+        </div>
+        <div class="meta">
+          <p class="orig-name"></p>
+          <p class="orig-info"></p>
+        </div>
+        <div class="weights">
+          <div class="w-row"><span>Avant</span><strong class="w-before"></strong></div>
+          <div class="w-row"><span>Après</span><strong class="w-after">…</strong></div>
+          <p class="w-delta"></p>
+          <p class="w-dims"></p>
+        </div>
+        <button type="button" class="btn btn-block" data-act="download" disabled>Télécharger l'image</button>
+      </div>
+
+      <div class="card-body">
+        <div class="state" aria-live="polite"></div>
+
+        <div class="f">
+          <div class="f-head"><label>Description</label><button type="button" class="copy" data-copy="description">Copier</button></div>
+          <textarea data-field="description" rows="3" placeholder="La description apparaîtra ici après l'analyse."></textarea>
+        </div>
+        <div class="f">
+          <div class="f-head"><label>Texte alternatif (alt)</label><button type="button" class="copy" data-copy="alt">Copier</button></div>
+          <textarea data-field="alt" rows="2" placeholder="Le texte alternatif apparaîtra ici."></textarea>
+          <p class="hint small count" data-count="alt"></p>
+        </div>
+        <div class="f">
+          <div class="f-head"><label>Mots-clés SEO <span class="hint small">(séparés par des virgules)</span></label><button type="button" class="copy" data-copy="keywords">Copier</button></div>
+          <textarea data-field="keywords" rows="2" placeholder="Les mots-clés apparaîtront ici."></textarea>
+        </div>
+        <div class="f">
+          <div class="f-head"><label>Nom de fichier optimisé</label><button type="button" class="copy" data-copy="filename">Copier</button></div>
+          <div class="fn">
+            <input data-field="filename" type="text" spellcheck="false" autocapitalize="off" placeholder="nom-du-fichier">
+            <span class="ext"></span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <button type="button" class="btn btn-sm" data-act="analyze">Analyser cette image</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-act="remove">Retirer</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="/vendor/jszip.min.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
